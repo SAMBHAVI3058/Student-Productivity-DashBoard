@@ -1,10 +1,571 @@
-.sidebar{
-    height:100vh;
-    width:200px;
-    background-color:purple;
-    color:white;
-    font-size:15px;
-    display:flex;
-    flex-direction:column;
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f3ff;
+    color: #17143b;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    background-color: #6046d5;
+    color: white;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #4932b2;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100vh;
+    gap: 24px;
+    padding: 12px;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.box1 {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: calc(100vh - 24px);
+    background-color:yellowgreen;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 20px 12px;
+    border-radius: 15px;
+}
+
+.box1 img {
+    width: 90%;
+    max-height: 170px;
+    object-fit: contain;
+}
+
+.box1 h1 {
+    font-size: 25px;
+    margin-top: 12px;
+}
+
+.box1 h2 {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.box1 nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    margin-top: 45px;
+    padding-left: 15px;
+}
+
+.box1 nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.box1 nav a:hover {
+    background-color: #806ce0;
+}
+
+.box1 .books-image {
+    width: 90%;
+    max-height: 190px;
+    margin-top: auto;
+    object-fit: contain;
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+/* =========================
+   HEADER SECTION
+========================= */
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    min-height: 100px;
+}
+
+.box3 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.box3 h1 {
+    font-size: 32px;
+    color: #17143b;
+}
+
+.box3 h2 {
+    font-size: 19px;
+    font-weight:normal;
+    color: #51418f;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.date,
+.Dark-Mode {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date img,
+.Dark-Mode img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.date p {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+#toggle {
+    width: 40px;
+    height: 20px;
+    cursor: pointer;
+}
+
+
+/* =========================
+   STATISTICS SECTION
+========================= */
+
+.box2 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    min-width: 0;
+    min-height: 125px;
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border-radius: 14px;
+    text-align: center;
+}
+
+.box2-1 {
+    background-color: #dbeafe;
+}
+
+.box2-2 {
+    background-color: #d1fae5;
+}
+
+.box2-3 {
+    background-color: #ede9fe;
+}
+
+.box2-4 {
+    background-color: #fce7f3;
+}
+
+.stat-card img {
+    height: 40px;
+    width: 40px;
+    object-fit: contain;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+}
+
+.stat-card p {
+    font-size: 14px;
+}
+
+
+/* =========================
+   TWO-COLUMN DASHBOARD
+========================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.left-column,
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* =========================
+   TO-DO LIST
+========================= */
+
+.box4 {
+    background-color:white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+
+}
+.box4 ul{
+   list-style: none;
+   li input:checked + span {
+    text-decoration: line-through;
+    color: gray;
+} 
+}
+
+.Goals ul {
+    list-style: none;
+}
+
+.box4 li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 5px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.box4 li span,
+.Goals li span {
+    flex: 1;
+}
+
+.box4 li button {
+    padding: 7px 10px;
+    background-color: #f1effa;
+    color: #6046d5;
+}
+
+.box4 li button:hover {
+    background-color: #e0dafa;
+}
+
+
+/* =========================
+   CIRCULAR PROGRESS
+========================= */
+
+.progress {
+    background-color: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.progress h2 {
+    align-self: flex-start;
+}
+
+.circle {
+    width: 160px;
+    height: 160px;
+    border-radius:50%;
+
+    background: conic-gradient(
+        #6046d5 0%,
+        #6046d5 20%,      
+        #e8e2fa 20%, 
+        #e8e2fa 100%
+    );       
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.percentage {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background-color: white;
+
+    display: flex;
     align-items:center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   STUDY TIMER
+========================= */
+
+.study-timer {
+    background-color: #eae5fa;
+    padding: 22px;
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.study-timer h2 {
+    align-self: flex-start;
+}
+
+.study-timer img {
+    height: 110px;
+    width: 110px;
+    object-fit: contain;
+}
+
+.timer-display {
+    font-size: 42px;
+    font-weight: bold;
+    color: #4932b2;
+}
+
+.timer-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+/* =========================
+   SUBJECT TRACKER
+========================= */
+
+.progress-section {
+    background-color: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.progress-section h2 {
+    margin-bottom: 5px;
+}
+
+.subject {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #e9e5f7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.dsa {
+    width: 80%;
+    background-color: #6046d5;
+}
+
+.dbms {
+    width: 60%;
+    background-color: #4c91ed;
+}
+
+.os {
+    width: 40%;
+    background-color: #54bd86;
+}
+
+.webdev {
+    width: 70%;
+    background-color: #f4a340;
+}
+
+
+/* =========================
+   DAILY GOALS
+========================= */
+
+.Goals {
+    background-color: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.Goals li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.Goals input,
+.box4 input {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+
+    .container {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .box2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+
+    .box1 {
+        grid-column: 1;
+        min-height: auto;
+    }
+
+    .box1 .books-image {
+        display: none;
+    }
+
+    .box1 nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 20px;
+        padding: 0;
+        gap: 5px;
+    }
+
+    .box1 nav a {
+        font-size: 14px;
+    }
+
+    .top-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .top-actions {
+        flex-wrap: wrap;
+    }
+
+    .box3 h1 {
+        font-size: 25px;
+    }
+
+    .box2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+    }
+
+    .box4 li {
+        flex-wrap: wrap;
+    }
+
 }
