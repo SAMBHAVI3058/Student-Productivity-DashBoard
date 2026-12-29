@@ -283,7 +283,7 @@ button:hover {
    list-style: none;
    li input:checked + span {
     text-decoration: line-through;
-    color: gray;
+    color:gray;
 } 
 }
 
@@ -568,4 +568,8 @@ button:hover {
         flex-wrap: wrap;
     }
 
+}
+.dark-mode{
+    background-color: black;
+    color:white;
 }
